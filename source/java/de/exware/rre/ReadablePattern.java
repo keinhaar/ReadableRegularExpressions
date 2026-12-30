@@ -503,7 +503,7 @@ public class ReadablePattern
         public Builder date()
         {
             _appendRRE(".date()");
-            _add("(?:(?:(?<=\\s)\\d{4}\\-[01]{0,1}[0-9]-[0-3]{0,1}[0-9](?=\\s))|(?:(?<=\\s)[0-3]{0,1}[0-9]/[01]{0,1}[0-9]/\\d{4}(?=\\s))|(?:(?<=\\s)[0-3]{0,1}[0-9]\\.[01]{0,1}[0-9]\\.\\d{4}(?=\\s))|(?:(?<=\\s)[0-3]{0,1}[0-9]\\. (?:Jan|Feb|Mar|Apr|May|Mai|Jun|Jul|Aug|Sep|Oct|Okt|Nov|Dec|Dez){1}\\. \\d{4}(?=\\s)))");
+            _add("(?:(?:(?<=\\s)\\d{4}\\-[01]{0,1}[0-9]-[0-3]{0,1}[0-9](?=\\s))|(?:(?<=\\s)[0-3]{0,1}[0-9]/[01]{0,1}[0-9]/\\d{4}(?=\\s))|(?:(?<=\\s)[0-3]{0,1}[0-9]\\.[01]{0,1}[0-9]\\.\\d{4}(?=\\s))|(?:(?<=\\s)[0-3]{0,1}[0-9]\\. (?:Januar|Jan\\.|January|Februar|Feb\\.|February|März|Mrz\\.|March|Mar\\.|April|Apr\\.|Mai|May|Juni|Jun\\.|Juli|Jul\\.|July|August|Aug\\.|September|Sep\\.|Sept\\.|Oktober|Okt\\.|October|Oct\\.|November|Nov\\.|Dezember|Dez\\.|December|Dec\\.){1} \\d{4}(?=\\s)))");
             return this;
         }
         
@@ -562,7 +562,7 @@ public class ReadablePattern
         }
         
         /**
-         * helper method.
+         * Helper method. 
          * @param command
          * @param text
          */
@@ -577,11 +577,13 @@ public class ReadablePattern
         
         /**
          * helper method to make other methods simpler and more readable.
+         * This is only public to be used by Extensions.
          * @param text
          */
-        private void _appendRRE(String text)
+        public Builder _appendRRE(String text)
         {
             readableRegex.append(text);
+            return this;
         }
         
         /**
@@ -606,18 +608,21 @@ public class ReadablePattern
          * helper method to make other methods simpler and more readable.
          * @param text
          */
-        private void _appendRRE(boolean c)
+        private Builder _appendRRE(boolean c)
         {
             readableRegex.append(c);
+            return this;
         }
         
         /**
          * helper method to make other methods simpler and more readable.
+         * This is only public to be used by Extensions.
          * @param text
          */
-        private void _add(String plainRegEx)
+        public Builder _add(String plainRegEx)
         {
             regex.append(plainRegEx);
+            return this;
         }
         
         /**
